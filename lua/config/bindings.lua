@@ -336,6 +336,14 @@ function M.setup()
     },
   })
 
+  -- with the kitty keyboard protocol, a shifted accented letter composed with a
+  -- dead key (` then Shift+E) arrives as <S-è>, and nvim drops the Shift for
+  -- letters outside ASCII: map each one back to its upper case
+  for _, letter in ipairs({ "à", "á", "è", "é", "ì", "í", "ò", "ó", "ù", "ú" }) do
+    vim.keymap.set({ "i", "c" }, "<S-" .. letter .. ">", vim.fn.toupper(letter),
+      { desc = "Upper case " .. letter })
+  end
+
   if vim.g.neovide then
     vim.keymap.set({ "i", "c" }, "<C-S-v>", "<C-R>+", { desc = "Paste from the system clipboard" })
   end
